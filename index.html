@@ -43,7 +43,6 @@
       overflow-x: hidden;
     }
 
-    /* Corak grid halus latar belakang */
     body::before {
       content: "";
       position: fixed;
@@ -56,7 +55,6 @@
       z-index: 0;
     }
 
-    /* Ruang selamat supaya kandungan utama tidak terlindung oleh header/footer terapung */
     main {
       position: relative;
       z-index: 1;
@@ -91,39 +89,10 @@
       animation: slideDown 0.8s ease-out forwards;
     }
 
-    .logo-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-
-    .dept-logo {
-      height: 38px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 50%;
-      background: var(--text-main);
-      padding: 2px;
-    }
-
-    .logo-text {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-main);
-      line-height: 1.15;
-    }
-
-    .logo-text span {
-      display: block;
-      font-size: 0.68rem;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+    .logo-group { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .dept-logo { height: 38px; width: auto; object-fit: contain; border-radius: 50%; background: var(--text-main); padding: 2px; }
+    .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--text-main); line-height: 1.15; }
+    .logo-text span { display: block; font-size: 0.68rem; font-family: 'Inter', sans-serif; font-weight: 500; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
 
     .nav-home-btn {
       display: inline-flex;
@@ -141,23 +110,11 @@
       transition: var(--transition);
       white-space: nowrap;
     }
-
     .nav-home-btn svg { width: 16px; height: 16px; }
-
-    .nav-home-btn:hover {
-      background: var(--accent);
-      color: var(--bg-base);
-      box-shadow: 0 0 16px var(--accent-glow);
-      transform: translateY(-1px);
-    }
+    .nav-home-btn:hover { background: var(--accent); color: var(--bg-base); box-shadow: 0 0 16px var(--accent-glow); transform: translateY(-1px); }
 
     /* --- WRAPPER & HERO --- */
-    .app-wrapper {
-      width: 100%;
-      max-width: 520px;
-      margin: auto;
-      animation: fadeUp 0.6s ease-out;
-    }
+    .app-wrapper { width: 100%; max-width: 540px; margin: auto; animation: fadeUp 0.6s ease-out; }
 
     .hero-badge {
       display: inline-flex;
@@ -197,11 +154,7 @@
       flex-wrap: wrap;
     }
 
-    .live-clock {
-      color: var(--accent-blue);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
+    .live-clock { color: var(--accent-blue); font-weight: 600; font-variant-numeric: tabular-nums; }
 
     /* --- GLASS CARD --- */
     .glass-card {
@@ -215,55 +168,14 @@
       transition: var(--transition);
     }
 
-    .card-heading {
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text-main);
-      margin-bottom: 0.25rem;
-    }
+    .card-heading { font-weight: 700; font-size: 1.15rem; color: var(--text-main); margin-bottom: 0.25rem; }
+    .card-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.6rem; }
 
-    .card-sub {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1.6rem;
-    }
-
-    /* --- INPUTS WITH ICONS --- */
-    .form-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-wrap .input-icon {
-      position: absolute;
-      left: 14px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      pointer-events: none;
-      transition: color 0.2s;
-    }
-
-    .input-wrap .toggle-pass {
-      position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px 6px;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
+    /* --- INPUTS --- */
+    .form-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.45rem; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap .input-icon { position: absolute; left: 14px; color: var(--text-muted); font-size: 0.9rem; pointer-events: none; transition: color 0.2s; }
+    .input-wrap .toggle-pass { position: absolute; right: 12px; background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px 6px; font-size: 0.9rem; transition: color 0.2s; }
     .input-wrap .toggle-pass:hover { color: var(--accent); }
 
     .form-control {
@@ -276,16 +188,8 @@
       font-weight: 500;
       transition: var(--transition);
     }
-
     .form-control::placeholder { color: rgba(148, 163, 184, 0.55); }
-
-    .form-control:focus {
-      background: rgba(5, 9, 20, 0.9);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
-    }
-
+    .form-control:focus { background: rgba(5, 9, 20, 0.9); border-color: var(--accent); color: #ffffff; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18); }
     .input-wrap:focus-within .input-icon { color: var(--accent); }
 
     /* --- BUTTONS --- */
@@ -301,18 +205,8 @@
       transition: var(--transition);
       box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
     }
-
-    .btn-gold:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.4);
-      color: #050914;
-    }
-
-    .btn-gold:disabled, .btn-emerald:disabled, .btn-amber:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(212, 175, 55, 0.4); color: #050914; }
+    .btn-gold:disabled, .btn-emerald:disabled, .btn-amber:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
     .btn-emerald {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -325,11 +219,7 @@
       transition: var(--transition);
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
     }
-    .btn-emerald:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.4);
-      color: #ffffff;
-    }
+    .btn-emerald:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(16, 185, 129, 0.4); color: #ffffff; }
 
     .btn-amber {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
@@ -342,19 +232,9 @@
       transition: var(--transition);
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
     }
-    .btn-amber:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.4);
-      color: #050914;
-    }
+    .btn-amber:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(245, 158, 11, 0.4); color: #050914; }
 
-    a.elegant-link {
-      color: var(--accent-light);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.82rem;
-      transition: color 0.2s;
-    }
+    a.elegant-link { color: var(--accent-light); text-decoration: none; font-weight: 600; font-size: 0.82rem; transition: color 0.2s; }
     a.elegant-link:hover { color: var(--accent); text-decoration: underline; }
 
     /* --- ALERT BOX --- */
@@ -371,16 +251,8 @@
       backdrop-filter: blur(12px);
       animation: fadeUp 0.25s ease-out;
     }
-    .alert-ok {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-    .alert-err {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-    }
+    .alert-ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .alert-err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
 
     /* --- PORTAL PROFILE & TILES --- */
     .profile-bar {
@@ -392,14 +264,7 @@
       margin-bottom: 1.4rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .profile-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .avatar-circle {
       width: 44px;
       height: 44px;
@@ -426,11 +291,7 @@
       transition: var(--transition);
       white-space: nowrap;
     }
-    .btn-logout:hover {
-      background: #ef4444;
-      color: #ffffff;
-      border-color: #ef4444;
-    }
+    .btn-logout:hover { background: #ef4444; color: #ffffff; border-color: #ef4444; }
 
     .portal-tile {
       display: flex;
@@ -444,9 +305,7 @@
       transition: var(--transition);
       margin-bottom: 0.85rem;
     }
-
     .portal-tile:last-child { margin-bottom: 0; }
-
     .portal-tile:hover {
       background: rgba(255, 255, 255, 0.07);
       border-color: var(--border-gold);
@@ -468,6 +327,7 @@
     }
 
     .icon-blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); }
+    .icon-gold { background: rgba(212, 175, 55, 0.16); color: #F3E5AB; border: 1px solid rgba(212, 175, 55, 0.35); }
     .icon-green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
     .icon-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.25); }
 
@@ -498,25 +358,10 @@
       animation: slideUpFooter 0.8s ease-out forwards;
     }
 
-    .footer-container {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      width: 100%;
-    }
-
+    .footer-container { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 15px; width: 100%; }
     .footer-logos { display: flex; align-items: center; gap: 12px; }
-    .footer-logos img {
-      height: 30px;
-      width: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
-      transition: transform 0.3s;
-    }
+    .footer-logos img { height: 30px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5)); transition: transform 0.3s; }
     .footer-logos img:hover { transform: scale(1.05); }
-
     .logo-divider { width: 1px; height: 20px; background-color: rgba(255, 255, 255, 0.15); }
 
     .footer-status {
@@ -533,31 +378,13 @@
       border: 1px solid rgba(212, 175, 55, 0.15);
     }
 
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      background-color: #10B981;
-      border-radius: 50%;
-      box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
-      animation: pulse 2s infinite;
-    }
-
+    .pulse-dot { width: 7px; height: 7px; background-color: #10B981; border-radius: 50%; animation: pulse 2s infinite; }
     .footer-copyright { margin: 0; letter-spacing: 0.4px; text-align: right; white-space: nowrap; }
     .footer-copyright span { color: var(--text-main); font-weight: 500; }
 
-    /* --- ANIMASI & RESPONSIF --- */
-    @keyframes slideDown {
-      from { top: -100px; opacity: 0; }
-      to { top: 18px; opacity: 1; }
-    }
-    @keyframes slideUpFooter {
-      from { bottom: -100px; opacity: 0; }
-      to { bottom: 18px; opacity: 1; }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes slideDown { from { top: -100px; opacity: 0; } to { top: 18px; opacity: 1; } }
+    @keyframes slideUpFooter { from { bottom: -100px; opacity: 0; } to { bottom: 18px; opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pulse {
       0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
       70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
@@ -571,9 +398,7 @@
       .dept-logo { height: 32px; }
       .nav-home-btn { padding: 7px 12px; }
       .nav-home-btn span { display: none; }
-
       main { padding-top: 98px; padding-bottom: 98px; }
-
       footer { width: 94%; bottom: 12px; padding: 8px 16px; border-radius: 40px; }
       .footer-logos img { height: 24px; }
       .footer-status { display: none; }
@@ -700,11 +525,21 @@
             <i class="fa-solid fa-chevron-right tile-arrow"></i>
           </a>
 
-          <!-- PAUTAN KE LAPORAN PHC -->
+          <!-- PAUTAN BAHARU: LAPORAN PPP PRE-HOSPITAL CARE (phc.html) -->
+          <a href="phcdailyreport.html" class="portal-tile">
+            <div class="tile-icon icon-gold"><i class="fa-solid fa-user-doctor"></i></div>
+            <div class="tile-content">
+              <div class="tile-title">Laporan Harian PPP PHC</div>
+              <div class="tile-desc">Laporan rujukan disiplin, panggilan ambulan, kelewatan &amp; peralatan PHC.</div>
+            </div>
+            <i class="fa-solid fa-chevron-right tile-arrow"></i>
+          </a>
+
+          <!-- PAUTAN KE LAPORAN AMBULANCE CALL (CALL CARD) -->
           <a href="laporanphc.html" class="portal-tile">
             <div class="tile-icon icon-green"><i class="fa-solid fa-truck-medical"></i></div>
             <div class="tile-content">
-              <div class="tile-title">Laporan PHC (Ambulan)</div>
+              <div class="tile-title">Laporan PHC Ambulan Call(Call Card)</div>
               <div class="tile-desc">Modul perekodan kes panggilan kecemasan Pre-Hospital Care.</div>
             </div>
             <i class="fa-solid fa-chevron-right tile-arrow"></i>
@@ -816,12 +651,10 @@
         <div class="logo-divider"></div>
         <img src="https://lh3.googleusercontent.com/d/1LdMRx-PF49CWOcrjthClGLJg-yQoJ2mt" alt="MOH Logo">
       </div>
-
       <div class="footer-status">
         <span class="pulse-dot"></span>
         <span>EDHKN PORTAL Ver 2.0</span>
       </div>
-
       <p class="footer-copyright">© 2026 <span>EDHKN</span> | All Rights Reserved</p>
     </div>
   </footer>
@@ -829,7 +662,6 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbx21hpI88izcRUUIaq77sVTSQoTmG3riExl8azhaYf2jk0p3qyc2KSSDe5uNbv3SX8XPg/exec";
 
-    // Jam & Ucapan Masa Nyata
     function updateClockAndGreeting() {
       const now = new Date();
       const clockEl = document.getElementById('liveClock');
