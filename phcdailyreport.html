@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan PPP Pre-Hospital Care - Hospital Kuala Nerang</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-base: #050914;
+      --bg-surface: rgba(15, 23, 42, 0.76);
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --accent: #D4AF37;
+      --accent-light: #F3E5AB;
+      --accent-glow: rgba(212, 175, 55, 0.45);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9) 0%, #050914 100%);
+      background-attachment: fixed;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 115px 1rem 115px 1rem;
+    }
+
+    /* --- FLOATING HEADER --- */
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1050px;
+      background: rgba(10, 15, 30, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      border-radius: 50px;
+      padding: 10px 20px 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      animation: slideDown 0.8s ease-out forwards;
+    }
+
+    .logo-group { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .dept-logo { height: 38px; width: auto; object-fit: contain; border-radius: 50%; background: var(--text-main); padding: 2px; }
+    .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--text-main); line-height: 1.15; }
+    .logo-text span { display: block; font-size: 0.68rem; font-family: 'Inter', sans-serif; font-weight: 500; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+
+    .nav-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-home-btn svg { width: 16px; height: 16px; }
+    .nav-home-btn:hover { background: var(--accent); color: var(--bg-base); box-shadow: 0 0 16px var(--accent-glow); transform: translateY(-1px); }
+
+    /* --- WRAPPER & GLASS CARDS --- */
+    .app-wrapper { width: 100%; max-width: 1040px; margin: auto; animation: fadeUp 0.5s ease-out; }
+
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 1.75rem;
+      margin-bottom: 1.35rem;
+      transition: var(--transition);
+    }
+
+    .nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 10px; }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.84rem;
+      transition: var(--transition);
+    }
+    .btn-back:hover { background: rgba(212, 175, 55, 0.12); border-color: var(--border-gold); color: var(--accent-light); transform: translateX(-2px); }
+
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0;
+      background: linear-gradient(135deg, #ffffff 30%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-subtitle { font-weight: 600; color: var(--accent); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--accent-light);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.6rem 0.95rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .form-label { font-size: 0.73rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    .form-control, .form-select {
+      background: rgba(5, 9, 20, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color-scheme: dark;
+      transition: var(--transition);
+    }
+    .form-control::placeholder { color: rgba(148, 163, 184, 0.48); }
+    .form-select option { background: #0f172a; color: #f8fafc; }
+    .form-control:focus, .form-select:focus {
+      background: rgba(5, 9, 20, 0.95);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    .form-control[readonly] {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.3);
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    /* --- CUSTOM DARK-GLASS TABLES --- */
+    .phc-table-wrap {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      overflow-x: auto;
+      background: rgba(5, 9, 20, 0.45);
+    }
+
+    .phc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .phc-table th, .phc-table td {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.55rem 0.45rem;
+      vertical-align: middle;
+    }
+
+    .phc-table thead th {
+      background: rgba(10, 15, 30, 0.9);
+      color: var(--accent-light);
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .phc-table tfoot td {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--accent-light);
+      font-weight: 800;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .tick-check {
+      width: 18px;
+      height: 18px;
+      accent-color: #D4AF37;
+      cursor: pointer;
+    }
+
+    .btn-add-row {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 0.45rem 0.95rem;
+      transition: var(--transition);
+    }
+    .btn-add-row:hover {
+      background: var(--accent);
+      color: var(--bg-base);
+      border-style: solid;
+    }
+
+    .btn-del-row {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      transition: var(--transition);
+    }
+    .btn-del-row:hover { background: #ef4444; color: #fff; }
+
+    /* --- ACTION BUTTONS --- */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #b58d22 100%);
+      color: #050914;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 0.9rem;
+      font-size: 0.95rem;
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+    }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(212, 175, 55, 0.4); color: #050914; }
+    .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 0.9rem;
+      font-size: 0.95rem;
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    }
+    .btn-emerald:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(16, 185, 129, 0.4); color: #ffffff; }
+
+    .btn-glass-reset {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid var(--border-glass);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.9rem;
+      transition: var(--transition);
+    }
+    .btn-glass-reset:hover { background: rgba(255, 255, 255, 0.12); color: var(--text-main); }
+
+    .custom-alert {
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .alert-ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .alert-err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+
+    /* --- FLOATING FOOTER --- */
+    footer {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1050px;
+      background: rgba(10, 15, 30, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      border-radius: 50px;
+      padding: 10px 24px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      z-index: 100;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: slideUpFooter 0.8s ease-out forwards;
+    }
+
+    .footer-container { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 15px; width: 100%; }
+    .footer-logos { display: flex; align-items: center; gap: 12px; }
+    .footer-logos img { height: 30px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5)); transition: transform 0.3s; }
+    .footer-logos img:hover { transform: scale(1.05); }
+    .logo-divider { width: 1px; height: 20px; background-color: rgba(255, 255, 255, 0.15); }
+
+    .footer-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      font-weight: 500;
+      font-size: 0.78rem;
+      background: rgba(212, 175, 55, 0.06);
+      padding: 5px 14px;
+      border-radius: 50px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .pulse-dot { width: 7px; height: 7px; background-color: #10B981; border-radius: 50%; animation: pulse 2s infinite; }
+    .footer-copyright { margin: 0; letter-spacing: 0.4px; text-align: right; white-space: nowrap; }
+    .footer-copyright span { color: var(--text-main); font-weight: 500; }
+
+    @keyframes slideDown { from { top: -100px; opacity: 0; } to { top: 18px; opacity: 1; } }
+    @keyframes slideUpFooter { from { bottom: -100px; opacity: 0; } to { bottom: 18px; opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @media (max-width: 768px) {
+      nav { width: 94%; padding: 9px 14px 9px 16px; border-radius: 40px; top: 12px; }
+      .logo-text { font-size: 0.92rem; }
+      .logo-text span { font-size: 0.62rem; }
+      .dept-logo { height: 32px; }
+      .nav-home-btn { padding: 7px 12px; }
+      .nav-home-btn span { display: none; }
+      main { padding-top: 98px; padding-bottom: 98px; }
+      footer { width: 94%; bottom: 12px; padding: 8px 16px; border-radius: 40px; }
+      .footer-logos img { height: 24px; }
+      .footer-status { display: none; }
+      .footer-copyright { font-size: 0.74rem; }
+      .glass-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING HEADER -->
+  <nav>
+    <a href="index.html" class="logo-group">
+      <img src="https://lh3.googleusercontent.com/d/1O2Nj1Dr4U6wo7ISjdkDRukPYwZUkOOuJ" alt="Logo Jabatan" class="dept-logo">
+      <div class="logo-text">
+        Hospital Kuala Nerang
+        <span>Jabatan Kecemasan &amp; Trauma</span>
+      </div>
+    </a>
+    <a href="index.html" class="nav-home-btn" title="Kembali ke Laman Utama">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Laman Utama</span>
+    </a>
+  </nav>
+
+  <!-- KANDUNGAN UTAMA -->
+  <main>
+    <div class="app-wrapper">
+
+      <!-- TOP BAR -->
+      <div class="nav-header">
+        <a href="index.html" class="btn-back text-decoration-none">
+          <i class="fa-solid fa-arrow-left me-1"></i> Utama
+        </a>
+        <div class="text-end">
+          <h5 class="header-title">Laporan Penolong Pegawai Perubatan Pre-Hospital Care</h5>
+          <div id="userDisplay" class="header-subtitle">Memuatkan sesi...</div>
+        </div>
+      </div>
+
+      <!-- ALERT BOX -->
+      <div id="alertBox" class="custom-alert d-none" role="alert"></div>
+
+      <!-- DOWNLOAD SECTION -->
+      <div id="downloadSection" class="glass-card text-center d-none">
+        <h6 class="fw-bold m-0 mb-3" style="color: #6ee7b7;">
+          <i class="fa-solid fa-circle-check me-1"></i> Laporan PPP Pre-Hospital Care Berjaya Dihantar!
+        </h6>
+        <a id="btnDownloadPDF" href="#" target="_blank" class="btn btn-emerald w-100 text-decoration-none">
+          <i class="fa-solid fa-file-arrow-down me-2"></i> Muat Turun PDF Laporan (A4)
+        </a>
+        <button type="button" class="btn btn-link mt-3 small text-decoration-none" style="color: var(--text-muted);" onclick="resetForm()">
+          <i class="fa-solid fa-rotate-right me-1"></i> Isi Laporan Baharu
+        </button>
+      </div>
+
+      <!-- BORANG UTAMA -->
+      <form id="pppPhcForm" onsubmit="event.preventDefault(); submitPPPPHC();">
+
+        <!-- TARIKH LAPORAN -->
+        <div class="glass-card py-3">
+          <div class="row align-items-center g-2">
+            <div class="col-sm-4">
+              <label class="form-label m-0" for="tarikhLaporan" style="color: var(--accent-light); font-size: 0.82rem;">
+                <i class="fa-regular fa-calendar-days me-2"></i> Tarikh Laporan :
+              </label>
+            </div>
+            <div class="col-sm-4">
+              <input type="date" id="tarikhLaporan" class="form-control" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. KES-KES YANG DIRUJUK DARI HOSPITAL KUALA NERANG -->
+        <div class="glass-card">
+          <div class="section-title">
+            <span><i class="fa-solid fa-hospital me-2"></i> 1. Kes-Kes Yang Dirujuk Dari Hospital Kuala Nerang</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Disiplin Rujukan (&radic;)</span>
+          </div>
+
+          <div class="phc-table-wrap mb-3">
+            <table class="phc-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="min-width: 95px;">Shift</th>
+                  <th rowspan="2" style="min-width: 120px;">Unit / Wad</th>
+                  <th rowspan="2" style="min-width: 120px;">Rujuk Ke</th>
+                  <th colspan="8">Disiplin Rujukan (&radic;)</th>
+                  <th rowspan="2" style="min-width: 65px;">Jumlah</th>
+                  <th rowspan="2" style="width: 40px;"></th>
+                </tr>
+                <tr>
+                  <th>Med.</th>
+                  <th>Surg.</th>
+                  <th>Ortho</th>
+                  <th>O&amp;G</th>
+                  <th>Paedi/<br>Neonate</th>
+                  <th>Gynae</th>
+                  <th>Skin</th>
+                  <th>Lain-<br>lain</th>
+                </tr>
+              </thead>
+              <tbody id="referralBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="text-end pe-3">JUMLAH</td>
+                  <td id="tot_med">0</td>
+                  <td id="tot_surg">0</td>
+                  <td id="tot_ortho">0</td>
+                  <td id="tot_og">0</td>
+                  <td id="tot_paeds">0</td>
+                  <td id="tot_gynae">0</td>
+                  <td id="tot_skin">0</td>
+                  <td id="tot_lain">0</td>
+                  <td id="tot_grand" style="color: #fff; background: rgba(212, 175, 55, 0.25);">0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <button type="button" class="btn-add-row" onclick="addReferralRow('Pagi')">
+            <i class="fa-solid fa-plus me-1"></i> Tambah Baris Rujukan
+          </button>
+        </div>
+
+        <!-- 2. MAKLUMAT PANGGILAN AMBULAN KECEMASAN -->
+        <div class="glass-card">
+          <div class="section-title">
+            <span><i class="fa-solid fa-truck-medical me-2"></i> 2. Maklumat Panggilan Ambulan Kecemasan</span>
+          </div>
+
+          <div class="phc-table-wrap mb-3">
+            <table class="phc-table">
+              <thead>
+                <tr>
+                  <th style="min-width: 95px;">Shift</th>
+                  <th style="min-width: 115px;">Masa Terima<br>Panggilan</th>
+                  <th style="min-width: 115px;">Masa Bertolak<br>(Enroute)</th>
+                  <th>Red</th>
+                  <th>Yellow</th>
+                  <th>Green</th>
+                  <th>W-TAG</th>
+                  <th style="min-width: 160px;">Diagnosis</th>
+                  <th style="min-width: 155px;">Masa Response<br>(Call Created &ndash; At Scene)</th>
+                  <th style="width: 40px;"></th>
+                </tr>
+              </thead>
+              <tbody id="ambulanceBody"></tbody>
+            </table>
+          </div>
+
+          <button type="button" class="btn-add-row" onclick="addAmbulanceRow('Pagi')">
+            <i class="fa-solid fa-plus me-1"></i> Tambah Panggilan Ambulan
+          </button>
+        </div>
+
+        <!-- 3. LAPORAN -->
+        <div class="glass-card">
+          <div class="section-title">
+            <span><i class="fa-solid fa-file-lines me-2"></i> 3. Laporan Kelewatan</span>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="sebabLewatBertolak">
+              1. Sebab kelewatan masa bertolak (Masa terima call hingga enroute melebihi 5 min.)
+            </label>
+            <textarea id="sebabLewatBertolak" class="form-control" rows="2" placeholder="Tiada catatan."></textarea>
+          </div>
+
+          <div>
+            <label class="form-label" for="sebabLewatResponse">
+              2. Sebab kelewatan masa response (Red 15 minit, Yellow 30 minit)
+            </label>
+            <textarea id="sebabLewatResponse" class="form-control" rows="2" placeholder="Tiada catatan."></textarea>
+          </div>
+        </div>
+
+        <!-- 4. LAPORAN KEROSAKAN / KEHILANGAN PERALATAN -->
+        <div class="glass-card">
+          <div class="section-title">
+            <span><i class="fa-solid fa-screwdriver-wrench me-2"></i> 4. Laporan Kerosakan / Kehilangan Peralatan</span>
+          </div>
+
+          <div class="phc-table-wrap mb-3">
+            <table class="phc-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">Bil.</th>
+                  <th style="min-width: 130px;">Tarikh</th>
+                  <th style="min-width: 110px;">Masa</th>
+                  <th style="min-width: 240px;">Aduan Kerosakan / Kehilangan</th>
+                  <th style="min-width: 130px;">No. Aduan</th>
+                  <th style="width: 40px;"></th>
+                </tr>
+              </thead>
+              <tbody id="equipmentBody"></tbody>
+            </table>
+          </div>
+
+          <button type="button" class="btn-add-row" onclick="addEquipmentRow()">
+            <i class="fa-solid fa-plus me-1"></i> Tambah Baris Aduan
+          </button>
+        </div>
+
+        <!-- 5. PENGESAHAN -->
+        <div class="glass-card">
+          <div class="section-title">
+            <span><i class="fa-solid fa-user-check me-2"></i> 5. Pengesahan</span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="pengesahanNama">Nama</label>
+              <input type="text" id="pengesahanNama" class="form-control" placeholder="Nama Pegawai Pengesah" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="pengesahanJawatan">Jawatan</label>
+              <input type="text" id="pengesahanJawatan" class="form-control" value="Penolong Pegawai Perubatan" placeholder="Jawatan & Gred" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="autoTarikhMasa">Tarikh &amp; Masa (Automatik)</label>
+              <input type="text" id="autoTarikhMasa" class="form-control" readonly>
+            </div>
+          </div>
+
+          <div class="row g-2 mt-4">
+            <div class="col-sm-8">
+              <button type="submit" id="btnSubmit" class="btn-gold w-100">
+                <i class="fa-solid fa-file-pdf me-2"></i> Hantar Laporan &amp; Jana PDF
+              </button>
+            </div>
+            <div class="col-sm-4">
+              <button type="button" class="btn-glass-reset w-100" onclick="resetForm()">
+                Reset Borang
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+
+  <!-- FLOATING FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logos">
+        <img src="https://lh3.googleusercontent.com/d/1O2Nj1Dr4U6wo7ISjdkDRukPYwZUkOOuJ" alt="HKN Logo">
+        <div class="logo-divider"></div>
+        <img src="https://lh3.googleusercontent.com/d/1LdMRx-PF49CWOcrjthClGLJg-yQoJ2mt" alt="MOH Logo">
+      </div>
+      <div class="footer-status">
+        <span class="pulse-dot"></span>
+        <span>EDHKN PORTAL Ver 2.0</span>
+      </div>
+      <p class="footer-copyright">© 2026 <span>EDHKN</span> | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbx21hpI88izcRUUIaq77sVTSQoTmG3riExl8azhaYf2jk0p3qyc2KSSDe5uNbv3SX8XPg/exec";
+    const DISCIPLINES = ['med', 'surg', 'ortho', 'og', 'paeds', 'gynae', 'skin', 'lain'];
+    let currentUser = null;
+
+    function updateAutoTimestamp() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const formatted = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const el = document.getElementById('autoTarikhMasa');
+      if (el) el.value = formatted;
+    }
+
+    function setTodayReportDate() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('tarikhLaporan').value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    }
+
+    // --- JADUAL 1: RUJUKAN ---
+    function addReferralRow(defaultShift = 'Pagi') {
+      const tbody = document.getElementById('referralBody');
+      const tr = document.createElement('tr');
+      const checksHtml = DISCIPLINES.map(d =>
+        `<td class="text-center"><input type="checkbox" class="tick-check ref-check" data-disc="${d}" onchange="recalcReferralTotals()"></td>`
+      ).join('');
+
+      tr.innerHTML = `
+        <td>
+          <select class="form-select form-select-sm ref-shift">
+            <option value="Pagi" ${defaultShift === 'Pagi' ? 'selected' : ''}>Pagi</option>
+            <option value="Petang" ${defaultShift === 'Petang' ? 'selected' : ''}>Petang</option>
+            <option value="Malam" ${defaultShift === 'Malam' ? 'selected' : ''}>Malam</option>
+          </select>
+        </td>
+        <td><input type="text" class="form-control form-control-sm ref-unit" placeholder="Unit / Wad"></td>
+        <td><input type="text" class="form-control form-control-sm ref-to" placeholder="Cth: HSB"></td>
+        ${checksHtml}
+        <td class="text-center fw-bold row-total" style="color: var(--accent-light);">0</td>
+        <td class="text-center">
+          <button type="button" class="btn-del-row" onclick="removeRow(this, 'referralBody', recalcReferralTotals)" title="Padam baris">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      recalcReferralTotals();
+    }
+
+    function recalcReferralTotals() {
+      const totals = { med: 0, surg: 0, ortho: 0, og: 0, paeds: 0, gynae: 0, skin: 0, lain: 0 };
+      let grand = 0;
+
+      document.querySelectorAll('#referralBody tr').forEach(tr => {
+        let rowSum = 0;
+        DISCIPLINES.forEach(d => {
+          const cb = tr.querySelector(`.ref-check[data-disc="${d}"]`);
+          if (cb && cb.checked) {
+            totals[d]++;
+            rowSum++;
+          }
+        });
+        tr.querySelector('.row-total').innerText = rowSum;
+        grand += rowSum;
+      });
+
+      DISCIPLINES.forEach(d => {
+        document.getElementById(`tot_${d}`).innerText = totals[d];
+      });
+      document.getElementById('tot_grand').innerText = grand;
+    }
+
+    // --- JADUAL 2: PANGGILAN AMBULAN ---
+    function addAmbulanceRow(defaultShift = 'Pagi') {
+      const tbody = document.getElementById('ambulanceBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <select class="form-select form-select-sm amb-shift">
+            <option value="Pagi" ${defaultShift === 'Pagi' ? 'selected' : ''}>Pagi</option>
+            <option value="Petang" ${defaultShift === 'Petang' ? 'selected' : ''}>Petang</option>
+            <option value="Malam" ${defaultShift === 'Malam' ? 'selected' : ''}>Malam</option>
+          </select>
+        </td>
+        <td><input type="time" class="form-control form-control-sm amb-call"></td>
+        <td><input type="time" class="form-control form-control-sm amb-enroute"></td>
+        <td class="text-center"><input type="checkbox" class="tick-check amb-red"></td>
+        <td class="text-center"><input type="checkbox" class="tick-check amb-yellow"></td>
+        <td class="text-center"><input type="checkbox" class="tick-check amb-green"></td>
+        <td class="text-center"><input type="checkbox" class="tick-check amb-wtag"></td>
+        <td><input type="text" class="form-control form-control-sm amb-diag" placeholder="Diagnosis"></td>
+        <td><input type="text" class="form-control form-control-sm amb-resp" placeholder="Cth: 12 minit"></td>
+        <td class="text-center">
+          <button type="button" class="btn-del-row" onclick="removeRow(this, 'ambulanceBody')" title="Padam baris">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    // --- JADUAL 4: KEROSAKAN / KEHILANGAN PERALATAN ---
+    function addEquipmentRow() {
+      const tbody = document.getElementById('equipmentBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="text-center fw-bold eq-bil">1</td>
+        <td><input type="date" class="form-control form-control-sm eq-date"></td>
+        <td><input type="time" class="form-control form-control-sm eq-time"></td>
+        <td><input type="text" class="form-control form-control-sm eq-issue" placeholder="Butiran kerosakan / kehilangan"></td>
+        <td><input type="text" class="form-control form-control-sm eq-no" placeholder="No. Aduan"></td>
+        <td class="text-center">
+          <button type="button" class="btn-del-row" onclick="removeRow(this, 'equipmentBody', renumberEquipment)" title="Padam baris">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      renumberEquipment();
+    }
+
+    function renumberEquipment() {
+      document.querySelectorAll('#equipmentBody tr').forEach((tr, idx) => {
+        tr.querySelector('.eq-bil').innerText = idx + 1;
+      });
+    }
+
+    function removeRow(btn, tbodyId, callback) {
+      const tbody = document.getElementById(tbodyId);
+      if (tbody.querySelectorAll('tr').length <= 1) return;
+      btn.closest('tr').remove();
+      if (callback) callback();
+    }
+
+    function initDefaultTables() {
+      document.getElementById('referralBody').innerHTML = '';
+      ['Pagi', 'Petang', 'Malam'].forEach(s => addReferralRow(s));
+
+      document.getElementById('ambulanceBody').innerHTML = '';
+      ['Pagi', 'Petang', 'Malam'].forEach(s => addAmbulanceRow(s));
+
+      document.getElementById('equipmentBody').innerHTML = '';
+      for (let i = 0; i < 3; i++) addEquipmentRow();
+    }
+
+    window.onload = function() {
+      const user = localStorage.getItem('currentUser');
+      if (!user) {
+        window.location.href = "index.html";
+        return;
+      }
+      currentUser = JSON.parse(user);
+      document.getElementById('userDisplay').innerText = currentUser.nama;
+      document.getElementById('pengesahanNama').value = currentUser.nama || '';
+
+      setTodayReportDate();
+      initDefaultTables();
+      updateAutoTimestamp();
+      setInterval(updateAutoTimestamp, 1000);
+    };
+
+    function formatIsoDateToDMY(isoStr) {
+      if (!isoStr) return '-';
+      const parts = isoStr.split('-');
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoStr;
+    }
+
+    function playSuccessSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.frequency.setValueAtTime(523.25, ctx.currentTime);
+        gain1.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain1.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+        osc1.connect(gain1); gain1.connect(ctx.destination);
+
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.frequency.setValueAtTime(783.99, ctx.currentTime + 0.12);
+        gain2.gain.setValueAtTime(0.2, ctx.currentTime + 0.12);
+        gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+        osc2.connect(gain2); gain2.connect(ctx.destination);
+
+        osc1.start(ctx.currentTime); osc1.stop(ctx.currentTime + 0.15);
+        osc2.start(ctx.currentTime + 0.12); osc2.stop(ctx.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    function showAlert(msg, type) {
+      const box = document.getElementById('alertBox');
+      box.className = `custom-alert ${type === 'success' ? 'alert-ok' : 'alert-err'}`;
+      box.innerText = msg;
+      box.classList.remove('d-none');
+    }
+
+    function resetForm() {
+      document.getElementById('pppPhcForm').reset();
+      setTodayReportDate();
+      initDefaultTables();
+      document.getElementById('pengesahanNama').value = currentUser ? currentUser.nama : '';
+      document.getElementById('pengesahanJawatan').value = 'Penolong Pegawai Perubatan';
+      document.getElementById('downloadSection').classList.add('d-none');
+      document.getElementById('pppPhcForm').classList.remove('d-none');
+      document.getElementById('alertBox').classList.add('d-none');
+      window.scrollTo(0, 0);
+    }
+
+    async function submitPPPPHC() {
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Memproses & Menjana PDF...';
+
+      // Kumpul Data Jadual 1 (Rujukan)
+      const referrals = [];
+      const refTotals = { med: 0, surg: 0, ortho: 0, og: 0, paeds: 0, gynae: 0, skin: 0, lain: 0, grand: 0 };
+      document.querySelectorAll('#referralBody tr').forEach(tr => {
+        const rowObj = {
+          shift: tr.querySelector('.ref-shift').value,
+          unitWad: tr.querySelector('.ref-unit').value.trim(),
+          rujukKe: tr.querySelector('.ref-to').value.trim(),
+          jumlah: 0
+        };
+        DISCIPLINES.forEach(d => {
+          const checked = tr.querySelector(`.ref-check[data-disc="${d}"]`).checked;
+          rowObj[d] = checked;
+          if (checked) {
+            refTotals[d]++;
+            rowObj.jumlah++;
+            refTotals.grand++;
+          }
+        });
+        referrals.push(rowObj);
+      });
+
+      // Kumpul Data Jadual 2 (Panggilan Ambulan)
+      const ambulanceCalls = [];
+      document.querySelectorAll('#ambulanceBody tr').forEach(tr => {
+        ambulanceCalls.push({
+          shift: tr.querySelector('.amb-shift').value,
+          masaTerima: tr.querySelector('.amb-call').value,
+          masaBertolak: tr.querySelector('.amb-enroute').value,
+          red: tr.querySelector('.amb-red').checked,
+          yellow: tr.querySelector('.amb-yellow').checked,
+          green: tr.querySelector('.amb-green').checked,
+          wtag: tr.querySelector('.amb-wtag').checked,
+          diagnosis: tr.querySelector('.amb-diag').value.trim(),
+          masaResponse: tr.querySelector('.amb-resp').value.trim()
+        });
+      });
+
+      // Kumpul Data Jadual 4 (Kerosakan / Kehilangan)
+      const equipmentIssues = [];
+      document.querySelectorAll('#equipmentBody tr').forEach((tr, idx) => {
+        const rawDate = tr.querySelector('.eq-date').value;
+        equipmentIssues.push({
+          bil: idx + 1,
+          tarikh: rawDate ? formatIsoDateToDMY(rawDate) : '',
+          masa: tr.querySelector('.eq-time').value,
+          aduan: tr.querySelector('.eq-issue').value.trim(),
+          noAduan: tr.querySelector('.eq-no').value.trim()
+        });
+      });
+
+      const payload = {
+        action: 'submitPPPPHC',
+        currentUser: currentUser,
+        data: {
+          tarikhLaporan: formatIsoDateToDMY(document.getElementById('tarikhLaporan').value),
+          referrals: referrals,
+          refTotals: refTotals,
+          ambulanceCalls: ambulanceCalls,
+          sebabLewatBertolak: document.getElementById('sebabLewatBertolak').value.trim() || 'Tiada catatan.',
+          sebabLewatResponse: document.getElementById('sebabLewatResponse').value.trim() || 'Tiada catatan.',
+          equipmentIssues: equipmentIssues,
+          pengesahanNama: document.getElementById('pengesahanNama').value.trim(),
+          pengesahanJawatan: document.getElementById('pengesahanJawatan').value.trim(),
+          tarikhMasaPengesahan: document.getElementById('autoTarikhMasa').value
+        }
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const responseText = await res.text();
+        if (responseText.trim().startsWith("<")) {
+          throw new Error("Penyedia Backend mengembalikan maklum balas HTML. Sila pastikan Apps Script telah di-deploy sebagai New Version.");
+        }
+
+        const data = JSON.parse(responseText);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-file-pdf me-2"></i> Hantar Laporan & Jana PDF';
+
+        if (data.success) {
+          showAlert(data.message, 'success');
+          playSuccessSound();
+          if (data.pdfDownloadUrl || data.pdfUrl) {
+            document.getElementById('btnDownloadPDF').href = data.pdfDownloadUrl || data.pdfUrl;
+            document.getElementById('pppPhcForm').classList.add('d-none');
+            document.getElementById('downloadSection').classList.remove('d-none');
+            window.scrollTo(0, 0);
+          }
+        } else {
+          showAlert(data.message, 'danger');
+        }
+      } catch (err) {
+        showAlert('Ralat API: ' + err.message, 'danger');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-file-pdf me-2"></i> Hantar Laporan & Jana PDF';
+      }
+    }
+  </script>
+</body>
+</html>
